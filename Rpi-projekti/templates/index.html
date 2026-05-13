@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Azure Monitor</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Raspberry Pi Lämpötila</h1>
+    <canvas id="tempChart"></canvas>
+    <script>
+        const ctx = document.getElementById('tempChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: { labels: [], datasets: [{ label: '°C', data: [], borderColor: 'blue' }] }
+        });
+        setInterval(() => {
+            fetch('/api/data').then(res => res.json()).then(data => {
+                chart.data.labels = data.map(d => d.time);
+                chart.data.datasets[0].data = data.map(d => d.value);
+                chart.update();
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
